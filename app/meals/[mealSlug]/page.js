@@ -1,15 +1,13 @@
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import Image from "next/image";
+import { notFound } from "next/navigation";
 
-import { getMeal } from '@/lib/meals';
-import classes from './page.module.css';
+import { getMeal } from "@/lib/meals";
+import classes from "./page.module.css";
 
 export async function generateMetadata({ params }) {
-  const meal = getMeal(params.mealSlug);
+  const meal = await getMeal(params.mealSlug);
 
-  if (!meal) {
-    notFound();
-  }
+  if (!meal) notFound();
 
   return {
     title: meal.title,
@@ -17,14 +15,12 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function MealDetailsPage({ params }) {
-  const meal = getMeal(params.mealSlug);
+export default async function MealDetailsPage({ params }) {
+  const meal = await getMeal(params.mealSlug);
 
-  if (!meal) {
-    notFound();
-  }
+  if (!meal) notFound();
 
-  meal.instructions = meal.instructions.replace(/\n/g, '<br />');
+  meal.instructions = meal.instructions.replace(/\n/g, "<br />");
 
   return (
     <>

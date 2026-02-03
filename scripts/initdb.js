@@ -1,9 +1,23 @@
 const sql = require('better-sqlite3');
-const path = require('path')
+const path = require('path');
 
 const dbPath = path.join(process.cwd(), 'data', 'meals.db');
 const db = sql(dbPath);
 
+db.prepare(`
+  CREATE TABLE IF NOT EXISTS meals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    instructions TEXT NOT NULL,
+    creator TEXT NOT NULL,
+    creator_email TEXT NOT NULL,
+    image TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE
+  )
+`).run();
+
+console.log('✅ meals table created');
 
 
 const dummyMeals = [
@@ -168,21 +182,6 @@ const dummyMeals = [
     creator_email: 'sophiagreen@example.com',
   },
 ];
-
-db.prepare(`
-  CREATE TABLE IF NOT EXISTS meals (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT NOT NULL,
-    slug TEXT NOT NULL UNIQUE,
-    image TEXT NOT NULL,
-    summary TEXT NOT NULL,
-    instructions TEXT NOT NULL,
-    creator TEXT NOT NULL,
-    creator_email TEXT NOT NULL
-  )
-`).run();
-
-console.log('✅ meals table created');
 
 async function initData() {
   const stmt = db.prepare(`
